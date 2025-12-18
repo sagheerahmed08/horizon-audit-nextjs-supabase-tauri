@@ -1,5 +1,12 @@
 # Horizon Audit System
 
+![Next.js](https://img.shields.io/badge/Next.js-15.1.4-black?style=flat-square&logo=next.js)
+![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)
+![Supabase](https://img.shields.io/badge/Supabase-2.80.0-3ECF8E?style=flat-square&logo=supabase)
+![Tauri](https://img.shields.io/badge/Tauri-2.9.1-FFC131?style=flat-square&logo=tauri)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.1.9-38B2AC?style=flat-square&logo=tailwind-css)
+
 A comprehensive audit management system built with Next.js, React, TypeScript, Supabase, and Tauri.
 
 ## Features
