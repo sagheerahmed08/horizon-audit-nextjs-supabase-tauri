@@ -1,0 +1,15 @@
+{
+  "identifier": "default",
+  "description": "All default permissions for the application",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    "fs:default",
+    "dialog:allow-confirm",
+    "dialog:allow-message",
+    "http:default"
+  ]
+}

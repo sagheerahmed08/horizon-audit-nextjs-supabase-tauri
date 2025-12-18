@@ -1,0 +1,270 @@
+  @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #dfe3e8;
+  --foreground: oklch(0.1 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.1 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.1 0 0);
+  --primary: #012faa;
+  --primary-foreground: oklch(0.95 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.1 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: oklch(0.1 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: #012faa;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: oklch(0.18 0 0);
+  --sidebar-primary: #012faa;
+  --sidebar-primary-foreground: oklch(0.95 0 0);
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: oklch(0.18 0 0);
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #012faa;
+}
+
+.dark {
+  --background: oklch(0.1 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.15 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.15 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: #012faa;
+  --primary-foreground: oklch(0.95 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.6 0.18 180);
+  --accent-foreground: oklch(0.1 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.22 0 0);
+  --input: oklch(0.22 0 0);
+  --ring: #012faa;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.12 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: #012faa;
+  --sidebar-primary-foreground: oklch(0.95 0 0);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent-foreground: oklch(0.85 0 0);
+  --sidebar-border: oklch(0.22 0 0);
+  --sidebar-ring: #012faa;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: var(--background);
+  }
+
+  /* Hide third-party chart watermarks (e.g., Nivo) */
+  a[href="https://nivo.rocks"],
+  a[href="https://nivo.rocks/"],
+  a[aria-label="nivo"] {
+    display: none !important;
+  }
+
+  /* Hide Next.js devtools indicator bubble */
+  [data-nextjs-devtools-root],
+  [data-nextjs-devtools-indicator],
+  button[aria-label="Open Next.js DevTools"],
+  #__nextjs-devtools {
+    display: none !important;
+  }
+
+  /* Hide Next.js portal element (lightning bolt icon) */
+  nextjs-portal {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    left: -9999px !important;
+    top: -9999px !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide Vercel Analytics badge and any bottom-left branding */
+  [data-vercel-analytics],
+  [data-vaul-drawer],
+  .vercel-analytics,
+  .vaul-drawer,
+  a[href*="vercel.com"],
+  a[href*="v0.dev"],
+  a[href*="v0.app"] {
+    display: none !important;
+  }
+
+  /* Hide any fixed elements at bottom-left */
+  body > div[style*="position: fixed"][style*="bottom"][style*="left"],
+  body > a[style*="position: fixed"][style*="bottom"][style*="left"] {
+    display: none !important;
+  }
+
+  /* Hide Next.js development indicator (lightning bolt) at bottom-left */
+  [data-nextjs-toast],
+  [data-nextjs-toast-root],
+  div[style*="position: fixed"][style*="bottom: 0"][style*="left: 0"],
+  div[style*="position: fixed"][style*="left: 0"][style*="bottom: 0"],
+  aside[style*="position: fixed"][style*="bottom"][style*="left"],
+  button[style*="position: fixed"][style*="bottom"][style*="left"],
+  svg[style*="position: fixed"][style*="bottom"][style*="left"] {
+    display: none !important;
+  }
+
+  /* Hide any fixed/absolute element at bottom-left (excluding sidebar itself) */
+  [class*="fixed"][class*="bottom-0"][class*="left-0"]:not([class*="sidebar"]):not([class*="nav"]):not([class*="toast"]) {
+    display: none !important;
+  }
+
+  /* Hide any absolute element at bottom-left outside of main content */
+  [class*="absolute"][class*="bottom-0"][class*="left-0"]:not([class*="sidebar"]):not([class*="nav"]):not([class*="toast"]) {
+    display: none !important;
+  }
+
+  /* Aggressive: Hide any small icon/logo at bottom-left (likely dev indicator) */
+  body > *:last-child[style*="position: fixed"],
+  body > *:last-child[style*="position: absolute"][style*="bottom"],
+  /* Target any element with z-index at bottom-left */
+  [style*="z-index"][style*="position: fixed"][style*="bottom: 0"][style*="left: 0"],
+  [style*="z-index"][style*="position: absolute"][style*="bottom: 0"][style*="left: 0"] {
+    display: none !important;
+  }
+
+  /* Style selected SelectItem with teal highlight */
+  [data-slot="select-item"]:has([data-slot="select-item-indicator"]:not([hidden])) {
+    background-color: rgb(20 184 166 / 0.2) !important;
+    color: rgb(94 234 212) !important;
+  }
+}
+
+/* Wave Animation Styles for Login Page */
+@keyframes wave-animate {
+  0% {
+    transform: translate(-50%, -75%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -75%) rotate(360deg);
+  }
+}
+
+.login-wave {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #012faa;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+  transition: 0.5s;
+  overflow: hidden;
+}
+
+.login-wave span {
+  content: "";
+  position: absolute;
+  width: 325vh;
+  height: 325vh;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -75%);
+  background: #000;
+}
+
+.login-wave span:nth-child(1) {
+  border-radius: 45%;
+  background: rgba(20, 20, 20, 1);
+  animation: wave-animate 5s linear infinite;
+}
+
+.login-wave span:nth-child(2) {
+  border-radius: 40%;
+  background: rgba(20, 20, 20, 0.5);
+  animation: wave-animate 10s linear infinite;
+}
+
+.login-wave span:nth-child(3) {
+  border-radius: 42.5%;
+  background: rgba(20, 20, 20, 0.5);
+  animation: wave-animate 15s linear infinite;
+}
+
+/* Year-only calendar selector - hide day/month grid */
+.year-only-calendar .rdp-table,
+.year-only-calendar .rdp-weekdays,
+.year-only-calendar .rdp-day,
+.year-only-calendar .rdp-day_button,
+.year-only-calendar .rdp-month_grid {
+  display: none !important;
+}
